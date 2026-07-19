@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Check, Clock3, RotateCcw, X } from "lucide-react";
+import { Check, Clock3, RotateCcw, Trophy, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -17,9 +17,11 @@ export type ChoiceQuestion = {
 type ChoiceGameProps = {
   title: string;
   description: string;
+  category?: string;
   promptLabel: string;
   promptHint: string;
   optionPrefix?: string;
+  questionCount?: number;
   initialQuestion: ChoiceQuestion;
   createQuestion: (previousQuestion: ChoiceQuestion) => ChoiceQuestion;
 };
@@ -29,15 +31,20 @@ const OPTION_LABELS = ["A", "B", "C", "D"];
 export function ChoiceGame({
   title,
   description,
+  category = "Verbal reasoning",
   promptLabel,
   promptHint,
   optionPrefix,
+  questionCount,
   initialQuestion,
   createQuestion,
 }: ChoiceGameProps) {
   const [question, setQuestion] = useState(initialQuestion);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
+  const [questionNumber, setQuestionNumber] = useState(1);
+  const [score, setScore] = useState(0);
+  const [showResults, setShowResults] = useState(false);
   const [elapsedMilliseconds, setElapsedMilliseconds] = useState(0);
   const startedAt = useRef<number | null>(null);
 
@@ -50,13 +57,33 @@ export function ChoiceGame({
       }
       setSelectedAnswer(answer);
       setAnswered(true);
+      if (answer === question.correctAnswer) {
+        setScore((currentScore) => currentScore + 1);
+      }
     }
   }
 
   function handleNextQuestion() {
+    if (questionCount && questionNumber >= questionCount) {
+      setShowResults(true);
+      return;
+    }
+
     setQuestion(createQuestion(question));
     setSelectedAnswer(null);
     setAnswered(false);
+    setQuestionNumber((currentQuestion) => currentQuestion + 1);
+    setElapsedMilliseconds(0);
+    startedAt.current = null;
+  }
+
+  function handleRestart() {
+    setQuestion(initialQuestion);
+    setSelectedAnswer(null);
+    setAnswered(false);
+    setQuestionNumber(1);
+    setScore(0);
+    setShowResults(false);
     setElapsedMilliseconds(0);
     startedAt.current = null;
   }
@@ -100,13 +127,62 @@ export function ChoiceGame({
     return () => window.clearInterval(timer);
   }, [question, answered]);
 
+  if (showResults && questionCount) {
+    const percentage = Math.round((score / questionCount) * 100);
+
+    return (
+      <section className="w-full max-w-2xl" aria-labelledby="game-title">
+        <div className="mb-7 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#42604f]">
+            {category}
+          </p>
+          <h1
+            id="game-title"
+            className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl"
+          >
+            {title}
+          </h1>
+          <p className="mt-2 text-sm text-black/55 sm:text-base">{description}</p>
+        </div>
+
+        <div className="rounded-[2rem] border border-black/10 bg-white/85 p-5 text-center shadow-[0_30px_90px_-48px_rgba(23,61,46,0.55)] backdrop-blur sm:p-8">
+          <div className="mx-auto grid size-20 place-items-center rounded-3xl bg-[#dfff77] text-[#173d2e] sm:size-24">
+            <Trophy className="size-10 sm:size-12" aria-hidden="true" />
+          </div>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[#42604f]">
+            Quiz complete
+          </p>
+          <h2 className="mt-2 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            {score} / {questionCount}
+          </h2>
+          <p className="mt-3 text-black/60">
+            You answered {percentage}% of the questions correctly.
+          </p>
+          <Button
+            type="button"
+            onClick={handleRestart}
+            className="mt-7 bg-[#173d2e] text-white hover:bg-[#245a43]"
+          >
+            <RotateCcw data-icon="inline-start" aria-hidden="true" />
+            Try again
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="w-full max-w-2xl" aria-labelledby="game-title">
       <div className="mb-7 text-center">
         <div className="flex items-center justify-center gap-3">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#42604f]">
-            Verbal reasoning
+            {category}
           </p>
+          {questionCount && (
+            <span className="rounded-full border border-black/10 bg-white/60 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-black/55">
+              {questionNumber} / {questionCount}
+            </span>
+          )}
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums",
@@ -130,7 +206,7 @@ export function ChoiceGame({
       </div>
 
       <div className="rounded-[2rem] border border-black/10 bg-white/85 p-5 shadow-[0_30px_90px_-48px_rgba(23,61,46,0.55)] backdrop-blur sm:p-8">
-        <div className="flex items-center justify-between rounded-[1.5rem] bg-[#173d2e] px-6 py-7 text-white sm:px-8 sm:py-9">
+        <div className="flex flex-col gap-5 rounded-[1.5rem] bg-[#173d2e] px-6 py-7 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-9">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#dfff77]">
               {promptLabel}
@@ -138,7 +214,7 @@ export function ChoiceGame({
             <p className="mt-2 text-sm text-white/60">{promptHint}</p>
           </div>
           <div
-            className="grid size-24 place-items-center rounded-3xl bg-[#dfff77] text-6xl font-semibold text-[#173d2e] shadow-[inset_0_-5px_0_rgba(23,61,46,0.13)] sm:size-28 sm:text-7xl"
+            className="grid min-h-24 w-full place-items-center rounded-3xl bg-[#dfff77] px-3 text-center text-4xl font-semibold text-[#173d2e] shadow-[inset_0_-5px_0_rgba(23,61,46,0.13)] sm:size-28 sm:w-28 sm:px-1 sm:text-5xl"
             aria-label={question.promptAriaLabel}
           >
             {question.prompt}
@@ -222,7 +298,9 @@ export function ChoiceGame({
                 className="shrink-0 bg-[#173d2e] text-white hover:bg-[#245a43]"
               >
                 <RotateCcw data-icon="inline-start" aria-hidden="true" />
-                Next question
+                {questionCount && questionNumber >= questionCount
+                  ? "See results"
+                  : "Next question"}
                 <kbd className="ml-1 rounded border border-white/25 px-1.5 py-0.5 text-[10px]">
                   Enter
                 </kbd>

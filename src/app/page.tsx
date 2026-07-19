@@ -3,14 +3,17 @@ import {
   ArrowLeftRight,
   ArrowUpRight,
   BrainCircuit,
+  Calculator,
   Grid2X2,
   Hash,
+  Sigma,
 } from "lucide-react";
 
 const games = [
   {
     title: "Alphabet Position",
     description: "See a letter and identify its exact place in the English alphabet.",
+    category: "Verbal reasoning",
     href: "/games/alphabet-position",
     detail: "Letter → Number",
     icon: Grid2X2,
@@ -21,6 +24,7 @@ const games = [
   {
     title: "Number to Letter",
     description: "See a position from 1 to 26 and choose the letter that belongs there.",
+    category: "Verbal reasoning",
     href: "/games/number-to-alphabet",
     detail: "Number → Letter",
     icon: Hash,
@@ -31,12 +35,35 @@ const games = [
   {
     title: "Opposite Alphabet",
     description: "Match letters from opposite ends of the alphabet, from A–Z to M–N.",
+    category: "Verbal reasoning",
     href: "/games/opposite-alphabet",
     detail: "A ↔ Z",
     icon: ArrowLeftRight,
     cardClass: "bg-[#58352d]",
     accentClass: "bg-[#ffc6a8] text-[#58352d]",
     labelClass: "text-[#ffc6a8]",
+  },
+  {
+    title: "Multiplication Quiz",
+    description: "Solve products from the 7 to 20 times tables against the clock.",
+    category: "Numerical reasoning",
+    href: "/games/multiplication-quiz",
+    detail: "7 × 1 to 20 × 12",
+    icon: Calculator,
+    cardClass: "bg-[#75402f]",
+    accentClass: "bg-[#ffd0b8] text-[#75402f]",
+    labelClass: "text-[#ffd0b8]",
+  },
+  {
+    title: "Squares Quiz",
+    description: "Find the correct square for numbers from 1 to 30.",
+    category: "Numerical reasoning",
+    href: "/games/squares-quiz",
+    detail: "1² to 30²",
+    icon: Sigma,
+    cardClass: "bg-[#303d70]",
+    accentClass: "bg-[#cbd8ff] text-[#303d70]",
+    labelClass: "text-[#cbd8ff]",
   },
 ];
 
@@ -75,7 +102,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 sm:mt-20">
-            <p className="mb-5 text-sm font-medium text-black/50">03 games available</p>
+            <p className="mb-5 text-sm font-medium text-black/50">05 games available</p>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {games.map((game) => {
                 const Icon = game.icon;
@@ -102,7 +129,7 @@ export default function Home() {
                         <p
                           className={`text-xs font-semibold uppercase tracking-[0.2em] ${game.labelClass}`}
                         >
-                          Verbal reasoning
+                           {game.category}
                         </p>
                         <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em]">
                           {game.title}
