@@ -1,65 +1,127 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeftRight,
+  ArrowUpRight,
+  BrainCircuit,
+  Grid2X2,
+  Hash,
+} from "lucide-react";
+
+const games = [
+  {
+    title: "Alphabet Position",
+    description: "See a letter and identify its exact place in the English alphabet.",
+    href: "/games/alphabet-position",
+    detail: "Letter → Number",
+    icon: Grid2X2,
+    cardClass: "bg-[#173d2e]",
+    accentClass: "bg-[#ddff72] text-[#173d2e]",
+    labelClass: "text-[#ddff72]",
+  },
+  {
+    title: "Number to Letter",
+    description: "See a position from 1 to 26 and choose the letter that belongs there.",
+    href: "/games/number-to-alphabet",
+    detail: "Number → Letter",
+    icon: Hash,
+    cardClass: "bg-[#263557]",
+    accentClass: "bg-[#bcd0ff] text-[#263557]",
+    labelClass: "text-[#bcd0ff]",
+  },
+  {
+    title: "Opposite Alphabet",
+    description: "Match letters from opposite ends of the alphabet, from A–Z to M–N.",
+    href: "/games/opposite-alphabet",
+    detail: "A ↔ Z",
+    icon: ArrowLeftRight,
+    cardClass: "bg-[#58352d]",
+    accentClass: "bg-[#ffc6a8] text-[#58352d]",
+    labelClass: "text-[#ffc6a8]",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="relative min-h-screen overflow-hidden bg-[#f5f3ec] text-[#171a16]">
+      <div className="pointer-events-none absolute -right-32 -top-40 size-[32rem] rounded-full bg-[#d8ff63]/60 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-64 -left-32 size-[34rem] rounded-full bg-[#a9c4ff]/50 blur-3xl" />
+
+      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 py-6 sm:px-8 lg:px-12">
+        <header className="flex items-center justify-between border-b border-black/10 pb-5">
+          <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight">
+            <span className="grid size-9 place-items-center rounded-xl bg-[#1d3d2f] text-[#e5ff9b]">
+              <BrainCircuit className="size-5" aria-hidden="true" />
+            </span>
+            Quick Games
+          </Link>
+          <span className="rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
+            Reasoning Lab
+          </span>
+        </header>
+
+        <section className="flex-1 py-14 sm:py-20">
+          <div className="max-w-4xl">
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#42604f]">
+              <span className="h-px w-8 bg-current" />
+              Think fast, learn faster
+            </p>
+            <h1 className="text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl lg:text-[5rem]">
+              Small games for a sharper mind.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-black/60 sm:text-xl">
+              Practice everyday reasoning with quick challenges designed to be clear,
+              focused, and fun.
+            </p>
+          </div>
+
+          <div className="mt-16 sm:mt-20">
+            <p className="mb-5 text-sm font-medium text-black/50">03 games available</p>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {games.map((game) => {
+                const Icon = game.icon;
+
+                return (
+                  <Link
+                    key={game.href}
+                    href={game.href}
+                    className={`group flex min-h-[25rem] flex-col rounded-[2rem] border border-black/10 p-3 text-white shadow-[0_24px_80px_-36px_rgba(23,61,46,0.55)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/15 ${game.cardClass}`}
+                  >
+                    <div className="flex flex-1 flex-col rounded-[1.4rem] border border-white/10 bg-white/[0.06] p-6">
+                      <div className="flex items-start justify-between gap-6">
+                        <span
+                          className={`grid size-14 place-items-center rounded-2xl ${game.accentClass}`}
+                        >
+                          <Icon className="size-7" aria-hidden="true" />
+                        </span>
+                        <span className="grid size-11 place-items-center rounded-full border border-white/20 transition-colors group-hover:bg-white group-hover:text-black">
+                          <ArrowUpRight className="size-5" aria-hidden="true" />
+                        </span>
+                      </div>
+
+                      <div className="mt-auto pt-14">
+                        <p
+                          className={`text-xs font-semibold uppercase tracking-[0.2em] ${game.labelClass}`}
+                        >
+                          Verbal reasoning
+                        </p>
+                        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em]">
+                          {game.title}
+                        </h2>
+                        <p className="mt-3 leading-7 text-white/65">{game.description}</p>
+                      </div>
+
+                      <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-5 text-sm">
+                        <span className="text-white/55">{game.detail}</span>
+                        <span className="font-semibold">Play now</span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
