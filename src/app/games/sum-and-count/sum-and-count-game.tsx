@@ -4,18 +4,40 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Clock3, RotateCcw, Trophy, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { shuffle } from "@/lib/alphabet-games";
 import { cn } from "@/lib/utils";
 
 type Stage = "sum" | "count" | "complete";
 type Feedback = "correct" | "incorrect" | null;
+type SumQuestion = {
+  numbers: number[];
+  answer: number;
+  options: number[];
+};
 
-const SUM_ANSWER = "465";
 const LAST_NUMBER = 7;
+const OPTION_LABELS = ["A", "B", "C", "D"];
+const INITIAL_SUM_QUESTION: SumQuestion = {
+  numbers: [18, 19, 3, 20],
+  answer: 60,
+  options: [58, 60, 61, 63],
+};
+
+function createSumQuestion(): SumQuestion {
+  const numbers = shuffle(Array.from({ length: 20 }, (_, index) => index + 1)).slice(0, 4);
+  const answer = numbers.reduce((total, number) => total + number, 0);
+  const distractors = shuffle([-3, -2, -1, 1, 2, 3].map((offset) => answer + offset));
+
+  return {
+    numbers,
+    answer,
+    options: shuffle([answer, ...distractors.slice(0, 3)]),
+  };
+}
 
 function getInitialState() {
   return {
     stage: "sum" as Stage,
-    sumAnswer: "",
     nextNumber: 1,
     sequence: [] as number[],
     feedback: null as Feedback,
@@ -24,7 +46,8 @@ function getInitialState() {
 
 export function SumAndCountGame() {
   const [stage, setStage] = useState<Stage>("sum");
-  const [sumAnswer, setSumAnswer] = useState("");
+  const [sumQuestion, setSumQuestion] = useState(INITIAL_SUM_QUESTION);
+  const [selectedSumAnswer, setSelectedSumAnswer] = useState<number | null>(null);
   const [nextNumber, setNextNumber] = useState(1);
   const [sequence, setSequence] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -34,13 +57,22 @@ export function SumAndCountGame() {
   function reset() {
     const initialState = getInitialState();
     setStage(initialState.stage);
-    setSumAnswer(initialState.sumAnswer);
+    setSumQuestion(createSumQuestion());
+    setSelectedSumAnswer(null);
     setNextNumber(initialState.nextNumber);
     setSequence(initialState.sequence);
     setFeedback(initialState.feedback);
     setElapsedMilliseconds(0);
     startedAt.current = null;
   }
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setSumQuestion(createSumQuestion());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (stage === "complete") {
@@ -57,9 +89,9 @@ export function SumAndCountGame() {
     return () => window.clearInterval(timer);
   }, [stage]);
 
-  function verifySum(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const isCorrect = sumAnswer.trim() === SUM_ANSWER;
+  function answerSum(answer: number) {
+    setSelectedSumAnswer(answer);
+    const isCorrect = answer === sumQuestion.answer;
     setFeedback(isCorrect ? "correct" : "incorrect");
 
     if (isCorrect) {
@@ -137,39 +169,64 @@ export function SumAndCountGame() {
         </div>
 
         {isSumStage ? (
-          <form onSubmit={verifySum}>
+          <div>
             <div className="rounded-[1.5rem] bg-[#173d2e] px-6 py-7 text-white sm:px-8 sm:py-9">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#dfff77]">
                 Calculate the sum
               </p>
-              <p className="mt-2 text-sm text-white/60">Add every whole number from 0 through 30.</p>
+              <p className="mt-2 text-sm text-white/60">Add the four whole numbers shown below.</p>
               <div className="mt-6 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
-                0 + 1 + 2 + ... + 30 = ?
+                {sumQuestion.numbers.join(" + ")} = ?
               </div>
             </div>
-            <label htmlFor="sum-answer" className="mt-5 block text-sm font-semibold text-black/70">
-              Your answer
-            </label>
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-              <input
-                id="sum-answer"
-                name="sum-answer"
-                type="number"
-                inputMode="numeric"
-                value={sumAnswer}
-                onChange={(event) => {
-                  setSumAnswer(event.target.value);
-                  setFeedback(null);
-                }}
-                aria-describedby="sum-feedback"
-                className="h-12 min-w-0 flex-1 rounded-xl border-2 border-black/10 bg-[#f7f7f2] px-4 text-lg font-semibold outline-none transition focus:border-[#173d2e] focus:ring-4 focus:ring-[#173d2e]/15"
-              />
-              <Button type="submit" className="h-12 bg-[#173d2e] px-5 text-white hover:bg-[#245a43]">
-                Verify answer
-              </Button>
+            <fieldset className="mt-5" disabled={stage !== "sum"}>
+              <legend className="sr-only">Choose the correct sum</legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {sumQuestion.options.map((option, index) => {
+                  const isSelected = selectedSumAnswer === option;
+                  const isCorrectOption = option === sumQuestion.answer;
+                  const showCorrect = feedback === "correct" && isCorrectOption;
+                  const showIncorrect = feedback === "incorrect" && isSelected;
+
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => answerSum(option)}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        "flex min-h-16 items-center gap-4 rounded-2xl border-2 px-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#173d2e]/20 sm:min-h-20 sm:px-5",
+                        !isSelected && !showCorrect && !showIncorrect && "border-black/8 bg-[#f7f7f2] hover:border-[#173d2e]/30 hover:bg-white",
+                        isSelected && !showIncorrect && "border-[#173d2e] bg-[#edf4e9]",
+                        showCorrect && "border-emerald-600 bg-emerald-50 text-emerald-950",
+                        showIncorrect && "border-red-500 bg-red-50 text-red-950",
+                      )}
+                    >
+                      <kbd className="grid size-9 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-sm font-bold">
+                        {OPTION_LABELS[index]}
+                      </kbd>
+                      <span className="text-lg font-semibold">{option}</span>
+                      {showCorrect && <Check className="ml-auto size-5" aria-hidden="true" />}
+                      {showIncorrect && <X className="ml-auto size-5" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <div id="sum-feedback" className="mt-5 min-h-16" aria-live="polite">
+              {feedback && (
+                <div
+                  className={cn(
+                    "flex min-h-16 items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold sm:px-5",
+                    feedback === "correct" ? "bg-emerald-100 text-emerald-950" : "bg-red-100 text-red-950",
+                  )}
+                >
+                  {feedback === "correct" ? <Check className="size-5 shrink-0" aria-hidden="true" /> : <X className="size-5 shrink-0" aria-hidden="true" />}
+                  {feedback === "correct" ? "Correct. Moving to the counting challenge." : "Not quite. Choose another answer."}
+                </div>
+              )}
             </div>
-            <FeedbackMessage feedback={feedback} id="sum-feedback" correctText="Correct. 465 is the sum from 0 to 30." incorrectText="Not quite. Try adding the numbers again." />
-          </form>
+          </div>
         ) : (
           <form onSubmit={verifyNumber}>
             <div className="rounded-[1.5rem] bg-[#173d2e] px-6 py-7 text-white sm:px-8 sm:py-9">
@@ -216,7 +273,7 @@ function GameHeading() {
       <h1 id="game-title" className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
         Sum &amp; Count
       </h1>
-      <p className="mt-2 text-sm text-black/55 sm:text-base">Calculate a sum, then count from 1 to 7 in sequence.</p>
+      <p className="mt-2 text-sm text-black/55 sm:text-base">Add randomized numbers, then count from 1 to 7 in sequence.</p>
     </div>
   );
 }

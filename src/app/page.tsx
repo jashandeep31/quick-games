@@ -68,10 +68,10 @@ const games = [
   },
   {
     title: "Sum & Count",
-    description: "Calculate a sum from 0 to 30, then count from 1 to 7 in sequence.",
+    description: "Add randomized numbers, then count from 1 to 7 in sequence.",
     category: "Numerical reasoning",
     href: "/games/sum-and-count",
-    detail: "0 → 30 + 1 → 7",
+    detail: "4 random addends + 1 → 7",
     icon: ListOrdered,
     cardClass: "bg-[#315b52]",
     accentClass: "bg-[#dfff77] text-[#315b52]",

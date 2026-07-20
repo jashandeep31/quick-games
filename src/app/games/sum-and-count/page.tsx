@@ -6,7 +6,7 @@ import { SumAndCountGame } from "./sum-and-count-game";
 
 export const metadata: Metadata = {
   title: "Sum & Count",
-  description: "Calculate the sum from 0 to 30, then count from 1 to 7 in sequence.",
+  description: "Add randomized numbers, then count from 1 to 7 in sequence.",
 };
 
 export default function SumAndCountPage() {
