@@ -13,41 +13,49 @@ const INITIAL_QUESTION: ChoiceQuestion = {
   explanation: "12² = 12 × 12 = 144.",
 };
 
+type Power = "square" | "cube";
+
 function randomInteger(minimum: number, maximum: number) {
   return Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
 }
 
 function createQuestion(previousQuestion: ChoiceQuestion): ChoiceQuestion {
   const previousNumber = Number(previousQuestion.prompt.match(/^\d+/)?.[0]);
-  let number = randomInteger(1, 30);
+  const power: Power = previousQuestion.prompt.includes("²") ? "cube" : "square";
+  const maximum = power === "square" ? 30 : 12;
+  let number = randomInteger(1, maximum);
 
   while (number === previousNumber) {
-    number = randomInteger(1, 30);
+    number = randomInteger(1, maximum);
   }
 
-  const correctAnswer = number * number;
-  const distractors = shuffle([-2, -1, 1, 2, 3].map((offset) => (number + offset) ** 2)).filter(
+  const exponent = power === "square" ? 2 : 3;
+  const correctAnswer = number ** exponent;
+  const distractors = shuffle([-2, -1, 1, 2, 3].map((offset) => (number + offset) ** exponent)).filter(
     (answer, index, answers) => answer !== correctAnswer && answers.indexOf(answer) === index,
   );
   const options = shuffle([correctAnswer, ...distractors.slice(0, 3)]).map(String);
+  const symbol = power === "square" ? "²" : "³";
+  const word = power === "square" ? "squared" : "cubed";
+  const multiplication = Array.from({ length: exponent }, () => number).join(" × ");
 
   return {
-    prompt: `${number}² = ?`,
-    promptAriaLabel: `${number} squared equals what?`,
+    prompt: `${number}${symbol} = ?`,
+    promptAriaLabel: `${number} ${word} equals what?`,
     correctAnswer: String(correctAnswer),
     options,
-    explanation: `${number}² = ${number} × ${number} = ${correctAnswer}.`,
+    explanation: `${number}${symbol} = ${multiplication} = ${correctAnswer}.`,
   };
 }
 
-export function SquaresQuizGame() {
+export function SquaresAndCubesQuizGame() {
   return (
     <ChoiceGame
-      title="Squares Quiz"
-      description="Choose the square of each number from 1 to 30."
+      title="Squares & Cubes Quiz"
+      description="Choose the square or cube of each number."
       category="Numerical reasoning"
-      promptLabel="Find the square"
-      promptHint="A square is a number multiplied by itself"
+      promptLabel="Find the power"
+      promptHint="A square uses two factors; a cube uses three"
       optionPrefix="Answer"
       questionCount={QUESTION_COUNT}
       initialQuestion={INITIAL_QUESTION}

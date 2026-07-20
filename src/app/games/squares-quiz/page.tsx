@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, BrainCircuit } from "lucide-react";
 
-import { SquaresQuizGame } from "./squares-quiz-game";
+import { SquaresAndCubesQuizGame } from "./squares-quiz-game";
 
 export const metadata: Metadata = {
-  title: "Squares Quiz",
-  description: "Test your knowledge of the squares of numbers from 1 to 30.",
+  title: "Squares & Cubes Quiz",
+  description: "Test your knowledge of squares and cubes.",
 };
 
 export default function SquaresQuizPage() {
@@ -30,7 +30,7 @@ export default function SquaresQuizPage() {
         </header>
 
         <div className="flex flex-1 items-center justify-center py-10 sm:py-14">
-          <SquaresQuizGame />
+          <SquaresAndCubesQuizGame />
         </div>
       </div>
     </main>

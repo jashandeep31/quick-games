@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, BrainCircuit } from "lucide-react";
 
-import { SumAndCountGame } from "./sum-and-count-game";
+import { SumGame } from "./sum-and-count-game";
 
 export const metadata: Metadata = {
-  title: "Sum & Count",
-  description: "Add randomized numbers, then count from 1 to 7 in sequence.",
+  title: "Sum Game",
+  description: "Solve randomized sums one after another.",
 };
 
-export default function SumAndCountPage() {
+export default function SumGamePage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#eef4e8] text-[#171a16]">
       <div className="pointer-events-none absolute -right-40 top-20 size-[32rem] rounded-full bg-[#dfff77]/60 blur-3xl" />
@@ -30,7 +30,7 @@ export default function SumAndCountPage() {
         </header>
 
         <div className="flex flex-1 items-center justify-center py-10 sm:py-14">
-          <SumAndCountGame />
+          <SumGame />
         </div>
       </div>
     </main>
