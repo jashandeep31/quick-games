@@ -6,6 +6,7 @@ import {
   Calculator,
   Grid2X2,
   Hash,
+  ListOrdered,
   Sigma,
 } from "lucide-react";
 
@@ -65,6 +66,17 @@ const games = [
     accentClass: "bg-[#cbd8ff] text-[#303d70]",
     labelClass: "text-[#cbd8ff]",
   },
+  {
+    title: "Sum & Count",
+    description: "Calculate a sum from 0 to 30, then count from 1 to 7 in sequence.",
+    category: "Numerical reasoning",
+    href: "/games/sum-and-count",
+    detail: "0 → 30 + 1 → 7",
+    icon: ListOrdered,
+    cardClass: "bg-[#315b52]",
+    accentClass: "bg-[#dfff77] text-[#315b52]",
+    labelClass: "text-[#dfff77]",
+  },
 ];
 
 export default function Home() {
@@ -102,7 +114,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 sm:mt-20">
-            <p className="mb-5 text-sm font-medium text-black/50">05 games available</p>
+            <p className="mb-5 text-sm font-medium text-black/50">{games.length} games available</p>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {games.map((game) => {
                 const Icon = game.icon;
