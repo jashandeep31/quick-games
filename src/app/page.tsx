@@ -3,6 +3,7 @@ import {
   ArrowLeftRight,
   ArrowUpRight,
   Banknote,
+  BookOpen,
   BrainCircuit,
   Calculator,
   Globe2,
@@ -116,9 +117,18 @@ export default function Home() {
             </span>
             Quick Games
           </Link>
-          <span className="rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-black/55">
-            Reasoning Lab
-          </span>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/learn"
+              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#1d3d2f] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#e5ff9b] transition-colors hover:bg-[#173d2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173d2e] focus-visible:ring-offset-2"
+            >
+              <BookOpen className="size-3.5" aria-hidden="true" />
+              Learn
+            </Link>
+            <span className="hidden rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-black/55 sm:inline-block">
+              Reasoning Lab
+            </span>
+          </div>
         </header>
 
         <section className="flex-1 py-14 sm:py-20">
