@@ -105,14 +105,14 @@ const games = [
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f5f3ec] text-[#171a16]">
+    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="pointer-events-none absolute -right-32 -top-40 size-[32rem] rounded-full bg-[#d8ff63]/60 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-64 -left-32 size-[34rem] rounded-full bg-[#a9c4ff]/50 blur-3xl" />
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 py-6 sm:px-8 lg:px-12">
-        <header className="flex items-center justify-between border-b border-black/10 pb-5">
+        <header className="flex items-center justify-between border-b border-border pb-5">
           <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#1d3d2f] text-[#e5ff9b]">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
               <BrainCircuit className="size-5" aria-hidden="true" />
             </span>
             Quick Games
@@ -120,12 +120,12 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <Link
               href="/learn"
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#1d3d2f] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#e5ff9b] transition-colors hover:bg-[#173d2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173d2e] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <BookOpen className="size-3.5" aria-hidden="true" />
               Learn
             </Link>
-            <span className="hidden rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-black/55 sm:inline-block">
+            <span className="hidden rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:inline-block">
               Reasoning Lab
             </span>
           </div>
@@ -133,21 +133,21 @@ export default function Home() {
 
         <section className="flex-1 py-14 sm:py-20">
           <div className="max-w-4xl">
-            <p className="mb-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#42604f]">
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand-soft">
               <span className="h-px w-8 bg-current" />
               Think fast, learn faster
             </p>
             <h1 className="text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl lg:text-[5rem]">
               Small games for a sharper mind.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-black/60 sm:text-xl">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground sm:text-xl">
               Practice everyday reasoning with quick challenges designed to be clear,
               focused, and fun.
             </p>
           </div>
 
           <div className="mt-16 sm:mt-20">
-            <p className="mb-5 text-sm font-medium text-black/50">{games.length} games available</p>
+            <p className="mb-5 text-sm font-medium text-muted-foreground">{games.length} games available</p>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {games.map((game) => {
                 const Icon = game.icon;
@@ -156,7 +156,7 @@ export default function Home() {
                   <Link
                     key={game.href}
                     href={game.href}
-                    className={`group flex min-h-[25rem] flex-col rounded-[2rem] border border-black/10 p-3 text-white shadow-[0_24px_80px_-36px_rgba(23,61,46,0.55)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/15 ${game.cardClass}`}
+                    className={`group flex min-h-[25rem] flex-col rounded-[2rem] border border-black/10 p-3 text-white shadow-[0_24px_80px_-36px_rgba(23,61,46,0.55)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-foreground/15 dark:border-white/10 ${game.cardClass}`}
                   >
                     <div className="flex flex-1 flex-col rounded-[1.4rem] border border-white/10 bg-white/[0.06] p-6">
                       <div className="flex items-start justify-between gap-6">
